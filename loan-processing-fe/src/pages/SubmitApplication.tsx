@@ -1,4 +1,5 @@
-import { useReducer } from "react";
+import { useReducer, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import type {
   LoanInfo,
   EmploymentDetails,
@@ -109,20 +110,25 @@ export const SubmitApplication = () => {
     null,
     () => getInitialState() // Lazy initial state
   );
+  const navigate = useNavigate();
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     console.log("Submitting:", applicationDetails);
     try {
-      submitApplication(applicationDetails).then((res) => {});
+      await submitApplication(applicationDetails);
+      setShowSuccessModal(true);
     } catch (err) {
       console.log("Error submiting application" + err);
       alert("Error submitting application. Please try again later.");
     }
   };
+
   const handleReset = () => {
     dispatch({ type: "RESET_FORM" });
   };
+
   const handleChange = (
     e: React.ChangeEvent<
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
@@ -133,6 +139,7 @@ export const SubmitApplication = () => {
       e.target.type === "number" ? Number(e.target.value) : e.target.value;
     dispatch({ type: "UPDATE_FIELD", path, value });
   };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 relative overflow-hidden">
       {/* Subtle Background Pattern */}
@@ -767,11 +774,114 @@ export const SubmitApplication = () => {
                   </svg>
                   Reset Form
                 </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/home")}
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-white text-gray-600 hover:text-gray-700 font-medium rounded-xl shadow-sm hover:shadow-md border border-gray-200 hover:border-gray-300 transition-all duration-200"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.5}
+                      d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                    />
+                  </svg>
+                  Back to Home
+                </button>
               </div>
             </div>
           </form>
         </div>
       </div>
+      {/* Success Modal - Add this to your submit form page */}
+      {showSuccessModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border border-white/40 max-w-md w-full overflow-hidden animate-scale-in">
+            {/* Header */}
+            <div className="bg-gradient-to-r from-pink-400 to-blue-400 p-8 text-center">
+              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
+                <svg
+                  className="w-8 h-8 text-white"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <h2 className="text-2xl font-bold text-white mb-2">
+                Application Submitted!
+              </h2>
+              <p className="text-blue-100">
+                Successfully submitted to ScoreWise
+              </p>
+            </div>
+
+            {/* Content */}
+            <div className="p-8">
+              <div className="text-center mb-6">
+                <p className="text-gray-600 leading-relaxed mb-4">
+                  Your application will be reviewed within 24-48 hours. You'll
+                  receive an email notification with updates.
+                </p>
+
+                <div className="bg-blue-50 rounded-xl p-4 mb-6">
+                  <p className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-1">
+                    Reference Number
+                  </p>
+                  <p className="text-lg font-bold text-gray-800">
+                    SW-{Date.now().toString().slice(-8)}
+                  </p>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="space-y-3">
+                <button
+                  onClick={() => {
+                    setShowSuccessModal(false);
+                    navigate("/view-applications");
+                  }}
+                  className="w-full px-6 py-3 bg-gradient-to-r from-pink-500 to-blue-500 hover:from-pink-600 hover:to-blue-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
+                  </svg>
+                  View All Applications
+                </button>
+
+                <button
+                  onClick={() => setShowSuccessModal(false)}
+                  className="w-full px-6 py-3 bg-white border border-gray-200 hover:border-gray-300 text-gray-600 hover:text-gray-700 font-semibold rounded-xl transition-all duration-300"
+                >
+                  Continue
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

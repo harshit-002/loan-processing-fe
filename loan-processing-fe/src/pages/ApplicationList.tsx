@@ -279,7 +279,6 @@ export const ApplicationList = () => {
             </div>
           )}
 
-          {/* Home Button - Add this at the bottom, after the Summary Stats section */}
           <div className="mt-8 flex justify-center">
             <button
               onClick={() => navigate("/home")}

@@ -13,6 +13,11 @@ interface ApplicationDetails {
   employmentDetails: EmploymentDetails;
   loanInfo: LoanInfo;
 }
+interface ApplicationDetails2 {
+  user: User;
+  employmentDetails: EmploymentDetails;
+  application: LoanInfo;
+}
 
 interface ApplicationSummary {
   id: number;
@@ -32,7 +37,7 @@ export function getAllApplications(): Promise<AxiosResponse<apiResponse<Array<Ap
   return axios.get(`${API_URL}/application`, { withCredentials: true });
 }
 
-export function getApplicationById(id: string): Promise<AxiosResponse<apiResponse<ApplicationDetails>>> {
+export function getApplicationById(id: string): Promise<AxiosResponse<apiResponse<ApplicationDetails2>>> {
   return axios.get(`${API_URL}/application/${id}`, { withCredentials: true });
 }
 

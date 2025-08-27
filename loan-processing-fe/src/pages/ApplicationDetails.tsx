@@ -23,12 +23,9 @@ export const ApplicationDetails = () => {
     if (typeof id === "string") {
       getApplicationById(id)
         .then((res) => {
-          //   console.log("application id: ", id);
-          //   console.log(res);
-
           const data = res.data.data;
           const userData = data.user as Partial<User> | undefined;
-          const applicationData = data.loanInfo as
+          const applicationData = data.application as
             | Partial<LoanInfo>
             | undefined;
           const employmentDetailsData = data.employmentDetails as
@@ -93,6 +90,7 @@ export const ApplicationDetails = () => {
             loanInfo: application,
           });
         })
+
         .catch((err) => {
           console.log("Error fetching application details: ", err);
         });

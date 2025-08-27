@@ -2,7 +2,6 @@ import { Routes, Route, Navigate } from "react-router-dom";
 // import { useAuth } from "../hooks/useAuth";
 import Login from "../pages/Login.tsx";
 import { Home } from "../pages/Home";
-import { LoanApplication } from "../pages/LoanApplication.tsx";
 import { useAuth } from "../hooks/useAuth.ts";
 import Register from "../pages/Register.tsx";
 import { ApplicationList } from "../pages/ApplicationList.tsx";
