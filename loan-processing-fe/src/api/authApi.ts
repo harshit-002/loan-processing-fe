@@ -10,10 +10,16 @@ axios.defaults.withCredentials = true;
 // Login
 // -----------------------------
 export const loginApi = async (username: string, password: string) => {
+  console.log(username+" : "+password);
+  const params = new URLSearchParams();
+  params.append("username", username);
+  params.append("password", password);
+
   return axios.post(
-    `${API_URL}/login`,
-    { username, password },
-    { withCredentials: true }
+    `${API_URL}/login`, params, {
+      withCredentials: true,
+      headers : {"Content-Type": "application/x-www-form-urlencoded"}
+    }
   );
 };
 
@@ -30,7 +36,7 @@ export const registerApi = async (
     { username, password, ssnNumber },
     { withCredentials: true }
   );
-};
+};XMLDocument
 
 // -----------------------------
 // Logout
@@ -43,5 +49,5 @@ export const logoutApi = async () => {
 // Fetch current user (from session cookie)
 // -----------------------------
 export const fetchCurrentUserApi = async () => {
-  return axios.get(`${API_URL}/me`, { withCredentials: true });
+  return axios.get(`http://localhost:8080/api/account/me`, { withCredentials: true });
 };

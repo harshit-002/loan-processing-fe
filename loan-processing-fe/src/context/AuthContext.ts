@@ -15,6 +15,7 @@ interface User {
 
 interface AuthContextType {
   user: User | null;
+  loading: boolean;
   login: (username: string, password: string) => Promise<void>;
   register: (
     username: string,
@@ -30,11 +31,13 @@ export const AuthContext = createContext<AuthContextType | undefined>(
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchCurrentUserApi()
-      .then((res) => setUser(res.data))
-      .catch(() => setUser(null));
+      .then((res) => {setUser(res.data);})
+      .catch(() =>{ setUser(null);})
+      .finally(() => setLoading(false));
   }, []);
 
   const login = async (username: string, password: string) => {
@@ -59,7 +62,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   return (
     React.createElement(
       AuthContext.Provider,
-      { value: { user, login, register, logout } },
+      { value: { user, loading, login, register, logout }},
       children
     )
   );

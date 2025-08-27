@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth.ts";
+import { Navigate, useNavigate } from "react-router-dom";
 
 export default function Login() {
   const { login } = useAuth();
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -11,6 +13,7 @@ export default function Login() {
     try {
       await login(username, password);
       alert("Login successful!");
+      navigate("/home");
     } catch {
       alert("Login failed");
     }

@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth.ts";
+import { Navigate, useNavigate } from "react-router-dom";
 
 export default function Register() {
   const { register } = useAuth();
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [ssnNumber, setSsnNumber] = useState("");
@@ -12,6 +14,7 @@ export default function Register() {
     try {
       await register(username, password, ssnNumber);
       alert("Registration successful! Now login.");
+      navigate("/login");
     } catch {
       alert("Registration failed");
     }
